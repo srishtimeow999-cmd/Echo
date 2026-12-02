@@ -15,7 +15,6 @@ const communityRoutes = require('./routes/communities');
 const placeRoutes = require('./routes/places');
 const eventRoutes = require('./routes/events');
 const footprintRoutes = require('./routes/footprint');
-const marketplaceRoutes = require('./routes/marketplace');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,11 +27,6 @@ app.use(express.static(path.join(__dirname, '../public')));
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
 });
-app.get('/marketplace', (_req, res) => {
-  res.sendFile(path.join(__dirname, '../public/marketplace.html'));
-});
-app.get('/helphub.html', (_req, res) => res.redirect(301, '/marketplace.html'));
-app.get('/helphub', (_req, res) => res.redirect(301, '/marketplace.html'));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
@@ -45,8 +39,6 @@ app.use('/api/communities', communityRoutes);
 app.use('/api/places', placeRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/footprint', footprintRoutes);
-app.use('/api/marketplace', marketplaceRoutes);
-app.use('/api/marketplacelistings', marketplaceRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', app: 'Echo' });

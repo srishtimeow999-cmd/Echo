@@ -6,8 +6,7 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test:footprint": "node server/tests/footprint.test.js",
-    "test:marketplace": "node server/tests/marketplace.test.js"
+    "test:footprint": "node server/tests/footprint.test.js"
   },
   "keywords": ["social", "express", "mongodb"],
   "license": "MIT",
